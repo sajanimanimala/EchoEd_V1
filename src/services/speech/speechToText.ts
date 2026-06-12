@@ -1,3 +1,16 @@
+// Provide a local typing for import.meta.env to satisfy TypeScript when
+// the global declaration is not available in the project config.
+declare global {
+  interface ImportMeta {
+    readonly env: {
+      VITE_API_URL: string;
+      [key: string]: unknown;
+    };
+  }
+}
+
+export {}; // ensure this file is treated as a module for the above declaration
+
 export async function recordAndSendAudio(durationMs = 4000) {
   const stream = await navigator.mediaDevices.getUserMedia({
     audio: true,
@@ -21,8 +34,10 @@ export async function recordAndSendAudio(durationMs = 4000) {
 
       formData.append("file", audioBlob, "recording.wav");
 
+      console.log("API URL:", import.meta.env.VITE_API_URL);
+
       const response = await fetch(
-        "http://127.0.0.1:8000/transcribe",
+        `${import.meta.env.VITE_API_URL}/transcribe`,
         {
           method: "POST",
           body: formData,

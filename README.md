@@ -180,6 +180,7 @@ ModuleNotFoundError: faster_whisper — Run pip install -r requirements.txt insi
 Gemini returns no results — Check your API key in geminiLearning.ts
 TTS not speaking — Check system volume and browser is not muted
 
+
 ---
 
 ## Voice Command Reference

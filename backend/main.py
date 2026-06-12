@@ -20,7 +20,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-model = WhisperModel("base")
+model = WhisperModel("tiny.en")
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 

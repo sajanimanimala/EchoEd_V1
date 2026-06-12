@@ -3,10 +3,10 @@ from pathlib import Path
 path = Path('src/app/components/ResearchMode.tsx')
 text = path.read_text()
 old = '''async function fetchPapersFromGemini(topic: string): Promise<Paper[]> {
-  const localUrl = `http://127.0.0.1:8000/research/search?q=${encodeURIComponent(topic)}`;
+const API_URL = `${import.meta.env.VITE_API_URL}/research/search?q=${encodeURIComponent(topic)}`;
 
   try {
-    const res = await fetch(localUrl);
+    const res = await fetch(API_URL);
     if (!res.ok) {
       const err = await res.text();
       console.error("Backend search error:", err);
@@ -52,10 +52,10 @@ new = '''function getFallbackPapers(topic: string): Paper[] {
 }
 
 async function fetchPapersFromGemini(topic: string): Promise<Paper[]> {
-  const localUrl = `http://127.0.0.1:8000/research/search?q=${encodeURIComponent(topic)}`;
+  const API_URL = `${import.meta.env.VITE_API_URL}/research/search?q=${encodeURIComponent(topic)}`;
 
   try {
-    const res = await fetch(localUrl);
+    const res = await fetch(API_URL);
     if (!res.ok) {
       const err = await res.text();
       console.error("Backend search error:", err);
